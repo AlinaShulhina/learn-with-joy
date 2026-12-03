@@ -1,0 +1,289 @@
+<!doctype html>
+<html lang="uk">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#5b21b6">
+    <meta name="description" content="Онлайн-заняття з математики та англійської для дітей. Навчаємо з цікавістю, підтримкою та без стресу.">
+    <link rel="icon" type="image/svg+xml" href="favicon.svg">
+    <title>Learn with Joy — навчання, яке надихає</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <script src="script.js" defer></script>
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="container header-inner">
+        <a class="brand" href="#top" aria-label="Learn with Joy — на початок">
+          <span class="brand-mark" aria-hidden="true">
+            <svg viewBox="0 0 40 40" fill="none"><path d="M20 3.5 24.7 14l11.3 1.2-8.5 7.6 2.4 11.1L20 28.1l-9.9 5.8 2.4-11.1L4 15.2 15.3 14 20 3.5Z" fill="currentColor"/><circle cx="20" cy="19.5" r="4.3" fill="#FBBF24"/></svg>
+          </span>
+          <span>learn with <strong>joy</strong></span>
+        </a>
+        <button class="menu-toggle" type="button" aria-label="Відкрити меню" aria-expanded="false">
+          <span></span><span></span>
+        </button>
+        <nav class="main-nav" aria-label="Головна навігація">
+          <a href="#why">Чому ми</a>
+          <a href="#formats">Формати</a>
+          <a href="#calculator">Калькулятор</a>
+          <a href="#register">Записатися</a>
+          <a href="teachers.html">Викладачам</a>
+        </nav>
+        <a class="button button-small button-yellow header-cta" href="#register">Пробний урок <span>150 грн</span></a>
+      </div>
+    </header>
+
+    <main>
+      <section class="hero" id="top">
+        <div class="hero-orb hero-orb-one"></div>
+        <div class="hero-orb hero-orb-two"></div>
+        <span class="float-symbol symbol-plus" aria-hidden="true">+</span>
+        <span class="float-symbol symbol-divide" aria-hidden="true">÷</span>
+        <span class="float-symbol symbol-abc" aria-hidden="true">ABC</span>
+        <span class="float-symbol symbol-star" aria-hidden="true">✦</span>
+        <div class="container hero-grid">
+          <div class="hero-copy">
+            <div class="eyebrow eyebrow-light"><span class="eyebrow-dot"></span> Онлайн-школа для учнів 1–11 класів</div>
+            <h1>Навчання, у яке<br>діти <span>закохуються</span></h1>
+            <p class="hero-lead">Математика та англійська для 1–11 класів: покращуємо шкільні оцінки, усуваємо прогалини та інтенсивно готуємо до НМТ з математики й англійської мови.</p>
+            <p class="hero-note"><span class="zoom-icon">Z</span> Живі інтерактивні зустрічі у Zoom</p>
+            <div class="hero-actions">
+              <a class="button button-yellow" href="#calculator">Розрахувати вартість <span aria-hidden="true">↗</span></a>
+              <a class="button button-ghost" href="#why">Дізнатися більше <span aria-hidden="true">↓</span></a>
+            </div>
+            <div class="hero-proof">
+              <div class="avatar-stack" aria-hidden="true"><span>👧🏻</span><span>👦🏽</span><span>👧🏾</span></div>
+              <p><strong>Уже навчаються з радістю</strong><br><span>діти з усієї України та світу</span></p>
+            </div>
+          </div>
+
+          <div class="lesson-scene" aria-label="Прев'ю інтерактивного уроку">
+            <div class="scene-spark spark-a">✦</div><div class="scene-spark spark-b">✧</div>
+            <div class="lesson-window">
+              <div class="window-top"><div class="window-dots"><i></i><i></i><i></i></div><span>Урок просто зараз</span><span class="live-pill"><i></i> LIVE</span></div>
+              <div class="lesson-content">
+                <div class="teacher-card">
+                  <div class="teacher-portrait"><span>👩🏻‍🏫</span><i class="teacher-spark">✦</i></div>
+                  <div class="teacher-caption"><b>Привіт, Марку!</b><span>Готовий до пригоди?</span></div>
+                  <span class="sound-wave" aria-label="Викладач говорить"><i></i><i></i><i></i><i></i></span>
+                </div>
+                <div class="board-card">
+                  <div class="board-label"><span>✦</span> Математичний квест</div>
+                  <p>Скільки буде <b>7 + 5</b>?</p>
+                  <div class="answer-options" role="group" aria-label="Варіанти відповіді">
+                    <button type="button" data-answer="11">11</button>
+                    <button type="button" data-answer="12">12</button>
+                    <button type="button" data-answer="13">13</button>
+                  </div>
+                  <div class="board-feedback" aria-live="polite">Обери відповідь 👆</div>
+                </div>
+                <div class="lesson-bottom"><span>⭐ <b>+20 зірочок</b> за участь</span><span class="lesson-time">● 25:14</span></div>
+              </div>
+            </div>
+            <div class="scene-badge badge-top"><span>🎯</span><b>Навчайся граючи</b></div>
+            <div class="scene-badge badge-bottom"><span class="badge-check">✓</span><div><b>У тебе виходить!</b><small>Крок за кроком 💜</small></div></div>
+          </div>
+        </div>
+        <div class="hero-wave" aria-hidden="true"><svg viewBox="0 0 1440 120" preserveAspectRatio="none"><path d="M0 54C180 102 329 117 514 85c203-35 295-78 481-62 177 15 278 72 445 28v69H0V54Z" fill="#fff"/></svg></div>
+      </section>
+
+      <section class="section why-section" id="why">
+        <div class="container">
+          <div class="section-heading centered">
+            <div class="eyebrow"><span class="eyebrow-dot"></span> Наш підхід</div>
+            <h2>Чому саме <span class="text-gradient">Learn with Joy?</span></h2>
+            <p>Ми створили простір, де можна не боятися помилок — і сміливо відкривати нове.</p>
+          </div>
+          <div class="why-grid">
+            <article class="why-card why-card-lilac reveal">
+              <div class="card-icon icon-purple">
+                <svg viewBox="0 0 48 48" fill="none"><circle cx="24" cy="16" r="8" stroke="currentColor" stroke-width="2.5"/><path d="M10 40c1.8-7.5 6.5-11 14-11s12.2 3.5 14 11M36 9c4 1 6 4 6 7s-2 6-6 7m3 5c4 2 6 5 7 9" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/></svg>
+              </div>
+              <span class="card-number">01</span>
+              <h3>Індивідуальний підхід до кожної дитини</h3>
+              <p>Підбираємо темп, приклади та завдання під рівень учня у 1–11 класах — від опанування теми до підготовки до НМТ.</p>
+              <span class="card-decoration">♡</span>
+            </article>
+            <article class="why-card why-card-yellow reveal">
+              <div class="card-icon icon-yellow">
+                <svg viewBox="0 0 48 48" fill="none"><path d="M24 5a14 14 0 0 0-8.6 25l1.1 1v5h15v-5l1.1-1A14 14 0 0 0 24 5Z" stroke="currentColor" stroke-width="2.5" stroke-linejoin="round"/><path d="M19 41h10M20 36h8m-4-31v5m14 9h5m-33 0h5m20-10-4 4M14 14l-4-4" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/></svg>
+              </div>
+              <span class="card-number">02</span>
+              <h3>Складне пояснюємо простими словами</h3>
+              <p>Жодного зазубрювання — лише зрозумілі асоціації, ігри та живі приклади з життя.</p>
+              <span class="card-decoration">✳</span>
+            </article>
+            <article class="why-card why-card-blue reveal">
+              <div class="card-icon icon-blue">
+                <svg viewBox="0 0 48 48" fill="none"><path d="M9 10h30v22H22l-9 7v-7H9V10Z" stroke="currentColor" stroke-width="2.5" stroke-linejoin="round"/><path d="m18 21 4 4 9-9" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M16 15h16" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/></svg>
+              </div>
+              <span class="card-number">03</span>
+              <h3>Викладач — друг і наставник</h3>
+              <p>Не суворий контролер: не лякаємо оцінками, а підтримуємо та щиро допомагаємо покращити результат.</p>
+              <span class="card-decoration">☻</span>
+            </article>
+          </div>
+          <div class="joy-note"><span>💜</span> Помилятися — це нормально. Саме так ми вчимося!</div>
+        </div>
+      </section>
+
+      <section class="section formats-section" id="formats">
+        <div class="container">
+          <div class="section-heading">
+            <div class="eyebrow"><span class="eyebrow-dot"></span> Твій комфортний формат</div>
+            <h2>Зустрічаємось у Zoom.<br><span class="text-gradient">Навчаємось у своєму темпі.</span></h2>
+            <p>Обирайте формат, який найкраще підходить вашій дитині.</p>
+          </div>
+          <div class="format-grid">
+            <article class="format-card format-individual reveal">
+              <div class="format-illustration individual-art" aria-hidden="true"><span class="art-sun">✦</span><span class="art-person">👩🏻‍💻</span><span class="art-star">★</span><span class="art-mini">1:1</span></div>
+              <div class="format-content"><span class="format-kicker">У фокусі — ваша дитина</span><h3>Індивідуально</h3><p>Для учнів 1–11 класів: підвищуємо оцінки, усуваємо прогалини та проводимо підготовку до НМТ з математики й англійської мови.</p>
+                <ul class="check-list"><li>1 на 1 з викладачем</li><li>Зручний час занять</li><li>Програма під ваш запит</li></ul>
+                <a class="text-link" href="#calculator" data-format-link="individual">Переглянути тарифи <span>→</span></a>
+              </div>
+            </article>
+            <article class="format-card format-group reveal">
+              <div class="format-illustration group-art" aria-hidden="true"><span class="group-spark">✦</span><span>🧑🏻‍🤝‍🧑🏽</span><span class="group-bubble">Yay!</span><span class="group-doodle">•••</span></div>
+              <div class="format-content"><span class="format-kicker">Вчимося разом — економимо</span><h3>У міні-групах</h3><p>Веселіше в компанії однолітків: діти грають, спілкуються й підтримують одне одного.</p>
+                <ul class="check-list"><li>Невелика група однолітків</li><li>Більше практики у спілкуванні</li><li>На 20% вигідніше за курс</li></ul>
+                <div class="group-notice"><span>ⓘ</span> Старт занять — після набору групи</div>
+                <a class="text-link" href="#calculator" data-format-link="group">Переглянути тарифи <span>→</span></a>
+              </div>
+            </article>
+          </div>
+        </div>
+        <div class="section-wave" aria-hidden="true"><svg viewBox="0 0 1440 90" preserveAspectRatio="none"><path d="M0 35c200 47 341 42 533 12 227-36 382-19 553 13 145 27 247 22 354-2v32H0V35Z" fill="#f5f3ff"/></svg></div>
+      </section>
+
+      <section class="section calculator-section" id="calculator">
+        <div class="container calculator-layout">
+          <div class="calculator-intro">
+            <div class="eyebrow"><span class="eyebrow-dot"></span> Просто й прозоро</div>
+            <h2>Плануй навчання.<br><span class="text-gradient">Знай ціну наперед.</span></h2>
+            <p>Обери предмет, формат і тариф — калькулятор миттєво покаже вартість.</p>
+            <div class="calc-perk"><span>✨</span><div><b>Перший крок — лише 150 грн</b><small>Познайомтесь із викладачем без зобов'язань</small></div></div>
+          </div>
+          <div class="calculator-card">
+            <div class="calc-card-heading"><div><span class="calc-step">ВАШ ПЛАН НАВЧАННЯ</span><h3>Склади свій тариф</h3></div><span class="calc-emoji">🧮</span></div>
+            <div class="calc-field">
+              <label for="calc-subject">Що будемо вивчати?</label>
+              <select id="calc-subject"><option>Математика</option><option>Англійська мова</option><option>Математика + Англійська</option></select>
+            </div>
+            <div class="calc-field">
+              <label for="calc-program">Мета / програма навчання</label>
+              <select id="calc-program">
+                <option value="school">Шкільна програма (1–11 класи)</option>
+                <option value="nmt">Підготовка до НМТ (вища інтенсивність)</option>
+              </select>
+            </div>
+            <div class="calc-field">
+              <label>Як навчаємось?</label>
+              <div class="segmented-control" role="group" aria-label="Формат занять">
+                <button type="button" class="segment active" data-format="individual">Індивідуально</button>
+                <button type="button" class="segment" data-format="group">У групі <span>−20%</span></button>
+              </div>
+              <div class="calc-group-note" hidden>Групові заняття стартують після набору групи.</div>
+            </div>
+            <div class="calc-field">
+              <label for="calc-tariff">Обери тариф</label>
+              <select id="calc-tariff">
+                <option value="trial">Перше ознайомче заняття</option>
+                <option value="course">Курс із 10 занять</option>
+                <option value="single">Постійні заняття з разовою оплатою</option>
+              </select>
+            </div>
+            <div class="price-summary">
+              <div class="price-main"><span>Вартість</span><strong id="price-total">150 <small>грн</small></strong></div>
+              <div class="price-per-lesson" id="price-per-lesson">150 грн <span>/ заняття</span></div>
+              <div class="price-saving" id="price-saving" hidden>✨ Економія 500 грн з курсом</div>
+            </div>
+            <button type="button" class="button button-yellow button-full" id="choose-tariff">Обрати цей тариф <span aria-hidden="true">→</span></button>
+            <p class="calc-caption">Без прихованих платежів. Вартість вказана за одне заняття тривалістю 50 хв.</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="section register-section" id="register">
+        <div class="container register-layout">
+          <div class="register-copy">
+            <div class="eyebrow eyebrow-light"><span class="eyebrow-dot"></span> Почнемо з простого</div>
+            <h2>Залиш заявку —<br><span>ми все розкажемо!</span></h2>
+            <p>Познайомимось, відповімо на запитання та підберемо викладача для вашої дитини.</p>
+            <div class="register-steps"><div><span>1</span><p><b>Заповніть форму</b><small>Це займе лише хвилину</small></p></div><div><span>2</span><p><b>Ми зателефонуємо</b><small>Уточнимо зручний час</small></p></div><div><span>3</span><p><b>Зустрінемось на уроці</b><small>І почнемо навчатися з радістю</small></p></div></div>
+            <div class="register-doodle" aria-hidden="true">✦ <span>hello!</span> ☆</div>
+          </div>
+          <form class="register-form" id="registration-form">
+            <div class="form-heading"><span class="form-icon">👋</span><div><h3>Запис на заняття</h3><p>Залиште контакти — ми вже поспішаємо знайомитись!</p></div></div>
+            <div class="form-field">
+              <label for="name">Ім'я дитини або батьків</label>
+              <input id="name" name="name" type="text" autocomplete="name" placeholder="Наприклад, Олена" maxlength="100" aria-describedby="name-error" required>
+              <span class="field-error" id="name-error" role="alert"></span>
+            </div>
+            <div class="form-field">
+              <label for="age">Клас дитини</label>
+              <select id="age" name="age" aria-describedby="age-error" required>
+                <option value="" selected disabled>Оберіть клас</option>
+                <option>1 клас</option><option>2 клас</option><option>3 клас</option><option>4 клас</option>
+                <option>5 клас</option><option>6 клас</option><option>7 клас</option><option>8 клас</option>
+                <option>9 клас</option><option>10 клас</option><option>11 клас</option>
+              </select>
+              <span class="field-error" id="age-error" role="alert"></span>
+            </div>
+            <div class="form-field nmt-suggestion" id="nmt-suggestion" hidden>
+              Рекомендуємо обрати «Підготовка до НМТ» для ефективної інтенсивної програми.
+            </div>
+            <div class="form-field">
+              <label for="program">Програма навчання</label>
+              <select id="program" name="program" required>
+                <option value="Шкільна програма (1–11 класи)">Шкільна програма (1–11 класи)</option>
+                <option value="Підготовка до НМТ (вища інтенсивність)">Підготовка до НМТ (вища інтенсивність)</option>
+              </select>
+              <span class="field-error" id="program-error" role="alert"></span>
+            </div>
+            <div class="form-field">
+              <label for="contact">Український номер телефону</label>
+              <input id="contact" name="contact" type="tel" inputmode="tel" autocomplete="tel" placeholder="+380XXXXXXXXX або 0XXXXXXXXX" maxlength="13" aria-describedby="contact-error" required>
+              <span class="field-error" id="contact-error" role="alert"></span>
+            </div>
+            <div class="form-field">
+              <label for="email">Email <span class="optional-label">(необов'язково)</span></label>
+              <input id="email" name="email" type="email" inputmode="email" autocomplete="email" placeholder="name@domain.com" maxlength="120" aria-describedby="email-error">
+              <span class="field-error" id="email-error" role="alert"></span>
+            </div>
+            <div class="form-row">
+              <label class="form-field"><span>Предмет</span><select name="subject" required><option>Математика</option><option>Англійська мова</option><option>Математика + Англійська</option></select></label>
+              <label class="form-field"><span>Формат</span><select name="format" required><option value="Індивідуально">Індивідуально</option><option value="У групі">У групі</option></select></label>
+            </div>
+            <label class="form-field"><span>Тариф</span><select name="tariff" required><option value="Перше ознайомче заняття — 150 грн">Перше ознайомче заняття — 150 грн</option><option value="Курс із 10 занять — 2 500 грн">Курс із 10 занять — 2 500 грн</option><option value="Постійні заняття з разовою оплатою — 300 грн">Постійні заняття з разовою оплатою — 300 грн</option></select></label>
+            <button class="button button-yellow button-full form-submit" type="submit">Хочу на пробний урок <span aria-hidden="true">↗</span></button>
+            <p class="form-privacy">Натискаючи кнопку, ви погоджуєтесь на зв'язок з нашою командою 💜</p>
+          </form>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="container">
+        <div class="footer-main">
+          <div class="footer-brand-col">
+            <a class="brand brand-footer" href="#top"><span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 40 40" fill="none"><path d="M20 3.5 24.7 14l11.3 1.2-8.5 7.6 2.4 11.1L20 28.1l-9.9 5.8 2.4-11.1L4 15.2 15.3 14 20 3.5Z" fill="currentColor"/><circle cx="20" cy="19.5" r="4.3" fill="#FBBF24"/></svg></span><span>learn with <strong>joy</strong></span></a>
+            <p>Допомагаємо дітям вчитися<br>із цікавістю та впевненістю 💜</p>
+            <div class="social-links" aria-label="Соціальні мережі">
+              <a href="#" aria-label="Instagram" title="Instagram"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="18" cy="6.5" r=".7" class="fill-icon"/></svg></a>
+              <a href="#" aria-label="Telegram" title="Telegram"><svg viewBox="0 0 24 24"><path d="m21 4-3.2 16-6.1-4.8-3.3 3.1.5-5.3L19 6.1 7 12.4l-5-1.6L21 4Z"/></svg></a>
+              <a href="#" aria-label="TikTok" title="TikTok"><svg viewBox="0 0 24 24"><path d="M14 3v11.2a4 4 0 1 1-3.4-4V7a8 8 0 1 0 7 7.9V9.5a9 9 0 0 0 4 1V7a5.8 5.8 0 0 1-4.7-4H14Z"/></svg></a>
+              <a href="#" aria-label="YouTube" title="YouTube"><svg viewBox="0 0 24 24"><path d="M21 7.2a2.5 2.5 0 0 0-1.8-1.8C17.6 5 12 5 12 5s-5.6 0-7.2.4A2.5 2.5 0 0 0 3 7.2 26 26 0 0 0 2.6 12 26 26 0 0 0 3 16.8a2.5 2.5 0 0 0 1.8 1.8C6.4 19 12 19 12 19s5.6 0 7.2-.4a2.5 2.5 0 0 0 1.8-1.8 26 26 0 0 0 .4-4.8 26 26 0 0 0-.4-4.8Z"/><path d="m10 15 5-3-5-3v6Z" class="fill-icon"/></svg></a>
+            </div>
+          </div>
+          <div class="footer-links-col"><h4>Навігація</h4><a href="#why">Чому ми</a><a href="#formats">Формати занять</a><a href="#calculator">Калькулятор вартості</a><a href="#register">Записатися</a><a href="teachers.html">Викладачам</a><a href="index.html">Для учнів</a></div>
+          <div class="footer-contact-col"><h4>Будьмо на зв'язку</h4><p>Маєте запитання? Ми поруч!</p><a class="footer-contact" href="#register">Залишити заявку <span>↗</span></a><small>Контакти та посилання на соцмережі можна замінити на ваші.</small></div>
+        </div>
+        <div class="footer-bottom"><span>© <span id="current-year"></span> Learn with Joy. Навчаємось із радістю!</span><span>Зроблено з 💜 для маленьких мрійників</span></div>
+      </div>
+    </footer>
+    <div class="toast" id="toast" role="status" aria-live="polite"><span class="toast-icon">✓</span><div><b>Заявку надіслано!</b><span>Дякуємо, скоро зв'яжемося з вами 💜</span></div><button type="button" aria-label="Закрити повідомлення">×</button></div>
+  </body>
+</html>
