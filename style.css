@@ -290,7 +290,7 @@ body { font-size: 18px; line-height: 1.6; }
 .header-actions .header-cta:hover { background: linear-gradient(135deg, #ffe082, #fbbf24); }
 .header-cta .cta-price { padding: 3px 10px; border-radius: 999px; background: rgba(255,255,255,.55); font-size: 13px; }
 
-@media (max-width: 1079px) {
+@media (max-width: 1080px) {
   .site-header { height: 70px; }
   .header-inner { width: min(1240px, calc(100% - 36px)); gap: 0; }
   .menu-toggle {
