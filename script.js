@@ -30,11 +30,26 @@ function updateCalculator() {
   const perLesson = total / tariff.lessons;
   priceTotal.innerHTML = `${total.toLocaleString("uk-UA")} <small>грн</small>`;
   pricePerLesson.innerHTML = `${perLesson.toLocaleString("uk-UA")} грн <span>/ заняття</span>`;
+  const paymentSinglePrice = document.querySelector("#payment-single-price");
+  const paymentSingleCaption = document.querySelector("#payment-single-caption");
+  const paymentCoursePrice = document.querySelector("#payment-course-price");
+  if (paymentSinglePrice) {
+    paymentSinglePrice.textContent = `${prices[calcProgram.value].single[selectedFormat].toLocaleString("uk-UA")} грн`;
+  }
+  if (paymentSingleCaption) {
+    paymentSingleCaption.textContent = selectedFormat === "group"
+      ? "У групі — зі знижкою 20%"
+      : `Індивідуально — від ${prices[calcProgram.value].single.individual.toLocaleString("uk-UA")} грн`;
+  }
+  if (paymentCoursePrice) {
+    paymentCoursePrice.textContent = `${prices[calcProgram.value].course[selectedFormat].toLocaleString("uk-UA")} грн`;
+  }
   groupNote.hidden = selectedFormat !== "group";
   priceSaving.hidden = tariffSelect.value !== "course";
-  priceSaving.textContent = calcProgram.value === "nmt"
-    ? (selectedFormat === "group" ? "✨ Економія 640 грн на курсі" : "✨ Поглиблений курс НМТ")
-    : "✨ Економія 500 грн з курсом";
+  const singleTariff = prices[calcProgram.value].single;
+  const courseTariff = prices[calcProgram.value].course;
+  const courseSaving = (singleTariff[selectedFormat] / singleTariff.lessons) * courseTariff.lessons - courseTariff[selectedFormat];
+  priceSaving.textContent = `✨ Економія ${courseSaving.toLocaleString("uk-UA")} грн з курсом`;
 }
 
 function formTariffKey(value) {
@@ -190,7 +205,7 @@ const validationRules = {
     const trimmed = value.trim();
     if (!trimmed) return "Введіть ім’я дитини або батьків.";
     if (trimmed.length < 2) return "Ім’я має містити щонайменше 2 символи.";
-    if (!/^[A-Za-zА-Яа-яІіЇїЄєҐґ -]+$/u.test(trimmed)) return "Використовуйте лише літери, пробіл або дефіс.";
+    if (!/^[A-Za-zА-Яа-яІіЇїЄєҐґ]+(?:[ '’ʼ-][A-Za-zА-Яа-яІіЇїЄєҐґ]+)*$/u.test(trimmed)) return "Використовуйте літери, пробіл, апостроф або дефіс.";
     return "";
   },
   age: (value) => {
@@ -212,13 +227,7 @@ const validationRules = {
   contact: (value) => {
     const phone = value.trim();
     if (!phone) return "Введіть український номер телефону.";
-    if (!/^[+\d]+$/.test(phone)) return "Номер може містити лише цифри та знак +.";
-    let national;
-    if (/^0\d{9}$/.test(phone)) national = phone;
-    else if (/^\+380\d{9}$/.test(phone)) national = `0${phone.slice(4)}`;
-    else return "Введіть номер у форматі 0XXXXXXXXX або +380XXXXXXXXX.";
-    const validCodes = ["050","066","095","099","067","068","096","097","098","063","093","091","092","094","039","050","044","045","046","047","048","049"];
-    if (!validCodes.includes(national.slice(0, 3))) return "Введіть існуючий український код оператора.";
+    if (!/^(?:\+380[2-9]|0[2-9])\d{8}$/.test(phone)) return "Введіть номер у форматі 0XXXXXXXXX або +380XXXXXXXXX.";
     return "";
   },
   email: (value) => {
@@ -317,20 +326,19 @@ if (teacherForm) {
       const name = value.trim();
       if (!name) return "Введіть ім’я та прізвище.";
       if (name.replace(/\s/g, "").length < 2) return "Ім’я має містити щонайменше 2 літери.";
-      return /^[A-Za-zА-Яа-яІіЇїЄєҐґ -]+$/u.test(name) ? "" : "Використовуйте лише літери, пробіл або дефіс.";
+      return /^[A-Za-zА-Яа-яІіЇїЄєҐґ]+(?:[ '’ʼ-][A-Za-zА-Яа-яІіЇїЄєҐґ]+)*$/u.test(name) ? "" : "Використовуйте літери, пробіл, апостроф або дефіс.";
     },
     teacher_phone: (value) => {
       const phone = value.trim();
       if (!phone) return "Введіть український номер телефону.";
-      if (!/^[+\d]+$/.test(phone)) return "Номер може містити лише цифри та знак +.";
-      if (/^0\d{9}$/.test(phone) || /^\+380\d{9}$/.test(phone)) return "";
+      if (/^(?:\+380[2-9]|0[2-9])\d{8}$/.test(phone)) return "";
       return "Введіть номер у форматі 0XXXXXXXXX або +380XXXXXXXXX.";
     },
     teacher_contact: (value) => {
       const contact = value.trim();
       if (!contact) return "Вкажіть Email або нік у Telegram.";
       const emailValid = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/i.test(contact);
-      const telegramValid = /^@[A-Za-z0-9_]{5,32}$/i.test(contact);
+      const telegramValid = /^@[A-Za-z][A-Za-z0-9_]{4,31}$/.test(contact);
       return emailValid || telegramValid ? "" : "Введіть коректний Email або нік Telegram, наприклад @username.";
     },
     experience: (value) => {
@@ -425,16 +433,35 @@ if (toast) {
 
 const menuToggle = document.querySelector(".menu-toggle");
 const mainNav = document.querySelector(".main-nav");
-menuToggle.addEventListener("click", () => {
-  const isOpen = mainNav.classList.toggle("open");
-  menuToggle.setAttribute("aria-expanded", String(isOpen));
-});
-mainNav.querySelectorAll("a").forEach((link) => {
-  link.addEventListener("click", () => {
-    mainNav.classList.remove("open");
-    menuToggle.setAttribute("aria-expanded", "false");
+if (menuToggle && mainNav) {
+  menuToggle.addEventListener("click", () => {
+    const isOpen = mainNav.classList.toggle("open");
+    menuToggle.setAttribute("aria-expanded", String(isOpen));
   });
-});
+  mainNav.querySelectorAll("a, button").forEach((link) => {
+    link.addEventListener("click", () => {
+      mainNav.classList.remove("open");
+      menuToggle.setAttribute("aria-expanded", "false");
+    });
+  });
+}
+
+const paymentDialog = document.querySelector("#payment-dialog");
+if (paymentDialog) {
+  document.querySelectorAll("[data-open-payment]").forEach((button) => {
+    button.addEventListener("click", () => paymentDialog.showModal());
+  });
+  paymentDialog.querySelector("[data-close-payment]").addEventListener("click", () => paymentDialog.close());
+  document.addEventListener("keydown", (event) => {
+    if (event.key === "Escape" && paymentDialog.open) {
+      event.preventDefault();
+      paymentDialog.close();
+    }
+  });
+  paymentDialog.addEventListener("click", (event) => {
+    if (event.target === paymentDialog) paymentDialog.close();
+  });
+}
 
 if ("IntersectionObserver" in window) {
   const revealObserver = new IntersectionObserver((entries, observer) => {
