@@ -90,7 +90,7 @@ h1, h2, h3 { font-family: var(--heading); letter-spacing: -1.5px; }
 .toast.success.visible { transform: translate(-50%, -50%) scale(1); }
 .toast.success .toast-icon { width: 56px; height: 56px; flex-basis: 56px; font-size: 42px; }
 .toast.success div { gap: 8px; }
-.toast.success b { color: #065f46; font-size: 26px; font-weight: 700; }
+.toast.success b { color: #065f46; font-size: 24px; font-weight: 700; }
 .toast.success div span { color: #047857; font-size: 17px; line-height: 1.5; }
 .toast.success button { position: absolute; top: 14px; right: 16px; align-self: auto; padding: 0 4px; color: #047857; font-size: 26px; }
 .reveal { opacity: 0; transform: translateY(18px); transition: opacity .65s ease, transform .65s ease; }.reveal.is-visible { opacity: 1; transform: translateY(0); }
@@ -154,8 +154,10 @@ body { font-size: 18px; line-height: 1.6; }
 .optional-label { color: #878096; font-size: 14px; font-weight: 500; }
 .footer-links-col a, .footer-contact-col p, .footer-brand-col > p { font-size: 15px; }
 .footer-bottom { font-size: 12px; }
-.toast.error { border-color: #fecaca; }
+.toast.error { border: 2px solid #dc2626; background: #fef2f2; }
 .toast.error .toast-icon { background: #dc2626; }
+.toast.error b { color: #991b1b; }
+.toast.error div span { color: #7f1d1d; font-size: 14px; overflow-wrap: anywhere; }
 .toast.success { z-index: 100; }
 @media (max-width: 520px) {
   .toast.success { gap: 12px; padding: 32px 20px; }

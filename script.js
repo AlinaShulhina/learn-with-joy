@@ -19,22 +19,10 @@ const priceTotal = document.querySelector("#price-total");
 const pricePerLesson = document.querySelector("#price-per-lesson");
 const priceSaving = document.querySelector("#price-saving");
 const groupNote = document.querySelector(".calc-group-note");
-const registrationForm = document.querySelector("#registration-form");
+const registrationForm = document.querySelector("#parent-form");
 const toast = document.querySelector("#toast");
+const formValidators = new Map();
 let selectedFormat = "individual";
-let toastTimer;
-
-async function submitWeb3Forms(payload) {
-  const response = await fetch("https://api.web3forms.com/submit", {
-    method: "POST",
-    headers: { "Content-Type": "application/json" },
-    body: JSON.stringify(payload)
-  });
-  const result = await response.json();
-  if (!response.ok || result.success !== true) {
-    throw new Error(result.message || "Не вдалося надіслати заявку.");
-  }
-}
 
 function isValidUkrainianPhone(value) {
   return /^(?:\+380[2-9]|0[2-9])\d{8}$/.test(value.trim());
@@ -101,29 +89,28 @@ function syncFormFromCalculator() {
   setFormTariff(tariffSelect.value, selectedFormat);
 }
 
-function showGlobalToast() {
+function showFormSuccess() {
   if (!toast) return;
-  toast.querySelector("b").textContent = "Анкету успішно надіслано!";
+  toast.setAttribute("role", "status");
+  toast.setAttribute("aria-live", "polite");
+  toast.querySelector("b").textContent = "Заявку успішно надіслано!";
   toast.querySelector(".toast-copy span").textContent = "Дякуємо! Ми отримали ваші дані та зв’яжемося з вами найближчим часом.";
   toast.querySelector(".toast-icon").textContent = "✓";
   toast.classList.remove("error");
   toast.classList.add("success", "visible");
-  window.clearTimeout(toastTimer);
-  toastTimer = window.setTimeout(() => toast.classList.remove("visible"), 10000);
+  toast.scrollIntoView({ behavior: "smooth", block: "center" });
 }
 
-function showGlobalErrorToast(message) {
+function showFormError(message) {
   if (!toast) return;
+  toast.setAttribute("role", "alert");
+  toast.setAttribute("aria-live", "assertive");
   toast.querySelector("b").textContent = "Не вдалося надіслати";
   toast.querySelector(".toast-copy span").textContent = message;
   toast.querySelector(".toast-icon").textContent = "!";
   toast.classList.remove("success");
   toast.classList.add("visible", "error");
-  window.clearTimeout(toastTimer);
-  toastTimer = window.setTimeout(() => {
-    toast.classList.remove("visible", "error");
-    toast.querySelector(".toast-icon").textContent = "✓";
-  }, 6000);
+  toast.scrollIntoView({ behavior: "smooth", block: "center" });
 }
 
 if (registrationForm) {
@@ -198,30 +185,6 @@ document.querySelectorAll(".answer-options button").forEach((button) => {
   });
 });
 
-function showToast() {
-  toast.querySelector("b").textContent = "Заявку успішно надіслано!";
-  toast.querySelector(".toast-copy span").textContent = "Дякуємо! Ми отримали ваші дані та зв’яжемося з вами найближчим часом.";
-  toast.querySelector(".toast-icon").textContent = "✓";
-  toast.classList.remove("error");
-  toast.classList.add("success", "visible");
-  window.clearTimeout(toastTimer);
-  toastTimer = window.setTimeout(() => toast.classList.remove("visible"), 10000);
-}
-
-function showErrorToast(message) {
-  toast.querySelector("b").textContent = "Не вдалося надіслати";
-  toast.querySelector(".toast-copy span").textContent = message;
-  toast.querySelector(".toast-icon").textContent = "!";
-  toast.classList.remove("success");
-  toast.classList.add("visible", "error");
-  window.clearTimeout(toastTimer);
-  toastTimer = window.setTimeout(() => {
-    toast.classList.remove("visible", "error");
-    toast.querySelector(".toast-icon").textContent = "✓";
-  }, 6000);
-}
-
-toast.querySelector("button").addEventListener("click", () => toast.classList.remove("visible"));
 const validationRules = {
   parent_name: (value) => {
     const trimmed = value.trim();
@@ -284,58 +247,15 @@ function validateField(field) {
   });
 });
 
-registrationForm.addEventListener("submit", async (event) => {
-  event.preventDefault();
+formValidators.set(registrationForm, () => {
   const fields = ["parent_name", "child_age", "parent_contact", "parent_email"]
     .map((name) => registrationForm.elements[name])
     .filter(Boolean);
   const isValid = fields.map(validateField).every(Boolean);
   if (!isValid) {
-    const firstInvalid = fields.find((field) => field.classList.contains("invalid"));
-    firstInvalid?.focus();
-    return;
+    fields.find((field) => field.classList.contains("invalid"))?.focus();
   }
-  const submitButton = registrationForm.querySelector('button[type="submit"]');
-  submitButton.disabled = true;
-  submitButton.innerHTML = "Надсилаємо…";
-  const formData = new FormData(registrationForm);
-  const selectedTariffName = formData.get("tariff");
-  const tariffKey = selectedTariffName.includes("Курс із 10")
-    ? "course"
-    : selectedTariffName.includes("разовою оплатою") ? "single" : "trial";
-  const chosenFormat = formData.get("format") === "У групі" ? "group" : "individual";
-  const programKey = formData.get("program").startsWith("Підготовка") ? "nmt" : "school";
-  const amount = prices[programKey][tariffKey][chosenFormat];
-  const payload = {
-    access_key: formData.get("access_key"),
-    subject: "Нова заявка — Learn with Joy",
-    from_name: "Learn with Joy",
-    "Ім’я батьків": formData.get("parent_name"),
-    "Клас дитини": formData.get("child_age"),
-    "Телефон або Telegram": formData.get("parent_contact"),
-    "Email": formData.get("parent_email") || "Не вказано",
-    "Предмет": formData.get("subject"),
-    "Формат занять": formData.get("format"),
-    "Програма навчання": formData.get("program"),
-    "Тариф": formData.get("tariff"),
-    "Сума в грн": String(amount)
-  };
-  try {
-    await submitWeb3Forms(payload);
-    registrationForm.reset();
-    fields.forEach((field) => {
-      field.classList.remove("invalid");
-      field.setAttribute("aria-invalid", "false");
-      const errorElement = document.querySelector(`#${field.name}-error`);
-      if (errorElement) errorElement.textContent = "";
-    });
-    showToast();
-  } catch (error) {
-    showErrorToast(error.message || "Перевірте з’єднання та спробуйте ще раз.");
-  } finally {
-    submitButton.disabled = false;
-    submitButton.innerHTML = 'Хочу на пробний урок <span aria-hidden="true">↗</span>';
-  }
+  return isValid;
 });
 
 }
@@ -390,56 +310,130 @@ if (teacherForm) {
     });
   });
 
-  teacherForm.addEventListener("submit", async (event) => {
-    event.preventDefault();
+  formValidators.set(teacherForm, () => {
     const fields = ["teacher_name", "teacher_phone", "teacher_contact", "experience"]
-      .map((name) => teacherForm.elements[name]);
+      .map((name) => teacherForm.elements[name])
+      .filter(Boolean);
     const valid = fields.map(validateTeacherField).every(Boolean);
-    const categories = [...teacherForm.querySelectorAll('input[name="categories"]:checked')].map((item) => item.value);
+    const categories = [...teacherForm.querySelectorAll('input[name="categories"]:checked')];
     const categoryError = document.querySelector("#categories-error");
-    if (!categories.length) {
-      if (categoryError) categoryError.textContent = "Оберіть хоча б один напрямок роботи.";
-    } else if (categoryError) {
-      categoryError.textContent = "";
+    if (categoryError) {
+      categoryError.textContent = categories.length ? "" : "Оберіть хоча б один напрямок роботи.";
     }
     if (!valid || !categories.length) {
-      (fields.find((field) => field.classList.contains("invalid")) || teacherForm.querySelector('input[name="categories"]'))?.focus();
-      return;
+      (fields.find((field) => field.classList.contains("invalid")) ||
+        teacherForm.querySelector('input[name="categories"]'))?.focus();
     }
+    return valid && categories.length > 0;
+  });
 
-    const submitButton = teacherForm.querySelector('button[type="submit"]');
-    submitButton.disabled = true;
-    submitButton.textContent = "Надсилаємо анкету…";
-    const formData = new FormData(teacherForm);
-    const payload = {
-      access_key: formData.get("access_key"),
-      subject: "Нова анкета викладача — Learn with Joy",
+}
+
+function getFormPayload(form, formData) {
+  const values = {};
+  for (const [name, value] of formData.entries()) {
+    if (Object.prototype.hasOwnProperty.call(values, name)) {
+      values[name] = Array.isArray(values[name]) ? [...values[name], value] : [values[name], value];
+    } else {
+      values[name] = value;
+    }
+  }
+
+  if (form.id === "parent-form") {
+    const tariffKey = formTariffKey(values.tariff);
+    const format = values.format === "У групі" ? "group" : "individual";
+    const program = values.program.startsWith("Підготовка") ? "nmt" : "school";
+    return {
+      access_key: values.access_key,
+      subject: "Нова заявка — Learn with Joy",
       from_name: "Learn with Joy",
-      "Ім’я та прізвище": formData.get("teacher_name"),
-      "Телефон": formData.get("teacher_phone"),
-      "Email або Telegram": formData.get("teacher_contact"),
-      "Предмет викладання": formData.get("subject"),
-      "Категорія учнів / напрямок": categories.join(", "),
-      "Досвід та інформація про себе": formData.get("experience")
+      "Ім’я батьків": values.parent_name,
+      "Клас дитини": values.child_age,
+      "Телефон або Telegram": values.parent_contact,
+      Email: values.parent_email || "Не вказано",
+      Предмет: values.subject,
+      "Формат занять": values.format,
+      "Програма навчання": values.program,
+      Тариф: values.tariff,
+      "Сума в грн": String(prices[program][tariffKey][format])
     };
+  }
+
+  return {
+    access_key: values.access_key,
+    subject: "Нова анкета викладача — Learn with Joy",
+    from_name: "Learn with Joy",
+    "Ім’я та прізвище": values.teacher_name,
+    Телефон: values.teacher_phone,
+    "Email або Telegram": values.teacher_contact,
+    "Предмет викладання": values.subject,
+    "Категорія учнів / напрямок": Array.isArray(values.categories)
+      ? values.categories.join(", ")
+      : values.categories,
+    "Досвід та інформація про себе": values.experience
+  };
+}
+
+async function submitWeb3Forms(payload) {
+  let response;
+  try {
+    response = await fetch("https://api.web3forms.com/submit", {
+      method: "POST",
+      headers: {
+        "Accept": "application/json",
+        "Content-Type": "application/json"
+      },
+      body: JSON.stringify(payload)
+    });
+  } catch (error) {
+    console.error("Web3Forms network error:", error);
+    throw error;
+  }
+  const responseText = await response.text();
+  let result = null;
+  try {
+    result = JSON.parse(responseText);
+  } catch {
+    // Keep the raw response text for the visible error and console diagnostics.
+  }
+  if (!response.ok || result?.success !== true) {
+    console.error(`Web3Forms request failed with HTTP ${response.status}`, responseText);
+    throw new Error(`HTTP ${response.status}: ${responseText || "Empty response body"}`);
+  }
+}
+
+document.querySelectorAll("form").forEach((form) => {
+  form.addEventListener("submit", async (event) => {
+    event.preventDefault();
+    const validate = formValidators.get(form);
+    if (validate && !validate()) return;
+
+    const submitButton = form.querySelector('button[type="submit"]');
+    if (!submitButton) return;
+    const originalButtonContent = submitButton.innerHTML;
+    submitButton.disabled = true;
+    submitButton.textContent = "Надсилаємо...";
+
     try {
-      await submitWeb3Forms(payload);
-      teacherForm.reset();
-      fields.forEach((field) => {
+      const formData = new FormData(form);
+      await submitWeb3Forms(getFormPayload(form, formData));
+      form.reset();
+      form.querySelectorAll(".invalid").forEach((field) => {
         field.classList.remove("invalid");
         field.setAttribute("aria-invalid", "false");
-        const errorElement = document.querySelector(`#${field.name}-error`);
-        if (errorElement) errorElement.textContent = "";
       });
-      showGlobalToast();
+      form.querySelectorAll(".field-error").forEach((error) => {
+        error.textContent = "";
+      });
+      showFormSuccess();
     } catch (error) {
-      showGlobalErrorToast(error.message || "Перевірте з’єднання та спробуйте ще раз.");
+      showFormError(error.message || String(error));
     } finally {
       submitButton.disabled = false;
-      submitButton.innerHTML = 'Надіслати анкету <span aria-hidden="true">↗</span>';
+      submitButton.innerHTML = originalButtonContent;
     }
   });
-}
+});
 
 if (toast) {
   const toastClose = toast.querySelector("button");
