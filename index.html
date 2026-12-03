@@ -222,22 +222,23 @@
             <div class="register-steps"><div><span>1</span><p><b>Заповніть форму</b><small>Це займе лише хвилину</small></p></div><div><span>2</span><p><b>Ми зателефонуємо</b><small>Уточнимо зручний час</small></p></div><div><span>3</span><p><b>Зустрінемось на уроці</b><small>І почнемо навчатися з радістю</small></p></div></div>
             <div class="register-doodle" aria-hidden="true">✦ <span>hello!</span> ☆</div>
           </div>
-          <form class="register-form" id="registration-form">
+          <form class="register-form" id="registration-form" action="https://api.web3forms.com/submit" method="POST">
+            <input type="hidden" name="access_key" value="df1ef077-ebb7-43f5-827e-8529c919beca">
             <div class="form-heading"><span class="form-icon">👋</span><div><h3>Запис на заняття</h3><p>Залиште контакти — ми вже поспішаємо знайомитись!</p></div></div>
             <div class="form-field">
-              <label for="name">Ім'я дитини або батьків</label>
-              <input id="name" name="name" type="text" autocomplete="name" placeholder="Наприклад, Олена" maxlength="100" aria-describedby="name-error" required>
-              <span class="field-error" id="name-error" role="alert"></span>
+              <label for="parent_name">Ім'я одного з батьків</label>
+              <input id="parent_name" name="parent_name" type="text" autocomplete="name" placeholder="Наприклад, Олена" maxlength="100" aria-describedby="parent_name-error" required>
+              <span class="field-error" id="parent_name-error" role="alert"></span>
             </div>
             <div class="form-field">
-              <label for="age">Клас дитини</label>
-              <select id="age" name="age" aria-describedby="age-error" required>
+              <label for="child_age">Клас дитини</label>
+              <select id="child_age" name="child_age" aria-describedby="child_age-error" required>
                 <option value="" selected disabled>Оберіть клас</option>
                 <option>1 клас</option><option>2 клас</option><option>3 клас</option><option>4 клас</option>
                 <option>5 клас</option><option>6 клас</option><option>7 клас</option><option>8 клас</option>
                 <option>9 клас</option><option>10 клас</option><option>11 клас</option>
               </select>
-              <span class="field-error" id="age-error" role="alert"></span>
+              <span class="field-error" id="child_age-error" role="alert"></span>
             </div>
             <div class="form-field nmt-suggestion" id="nmt-suggestion" hidden>
               Рекомендуємо обрати «Підготовка до НМТ» для ефективної інтенсивної програми.
@@ -251,14 +252,14 @@
               <span class="field-error" id="program-error" role="alert"></span>
             </div>
             <div class="form-field">
-              <label for="contact">Український номер телефону</label>
-              <input id="contact" name="contact" type="tel" inputmode="tel" autocomplete="tel" placeholder="+380XXXXXXXXX або 0XXXXXXXXX" maxlength="13" aria-describedby="contact-error" required>
-              <span class="field-error" id="contact-error" role="alert"></span>
+              <label for="parent_contact">Телефон або нік у Telegram</label>
+              <input id="parent_contact" name="parent_contact" type="text" autocomplete="tel" placeholder="+380XXXXXXXXX або @username" maxlength="120" aria-describedby="parent_contact-error" required>
+              <span class="field-error" id="parent_contact-error" role="alert"></span>
             </div>
             <div class="form-field">
-              <label for="email">Email <span class="optional-label">(необов'язково)</span></label>
-              <input id="email" name="email" type="email" inputmode="email" autocomplete="email" placeholder="name@domain.com" maxlength="120" aria-describedby="email-error">
-              <span class="field-error" id="email-error" role="alert"></span>
+              <label for="parent_email">Email <span class="optional-label">(необов'язково)</span></label>
+              <input id="parent_email" name="parent_email" type="email" inputmode="email" autocomplete="email" placeholder="name@domain.com" maxlength="120" aria-describedby="parent_email-error">
+              <span class="field-error" id="parent_email-error" role="alert"></span>
             </div>
             <div class="form-row">
               <label class="form-field"><span>Предмет</span><select name="subject" required><option>Математика</option><option>Англійська мова</option><option>Математика + Англійська</option></select></label>
@@ -321,6 +322,6 @@
         <p class="payment-security"><span aria-hidden="true">🔒</span> Безпечна оплата через Apple Pay, Google Pay або карткою будь-якого банку (Приват24). У коментарі до платежу вкажіть ім'я учня та предмет.</p>
       </div>
     </dialog>
-    <div class="toast" id="toast" role="status" aria-live="polite"><span class="toast-icon">✓</span><div><b>Заявку надіслано!</b><span>Дякуємо, скоро зв'яжемося з вами 💜</span></div><button type="button" aria-label="Закрити повідомлення">×</button></div>
+    <div class="toast" id="toast" role="status" aria-live="polite"><span class="toast-icon">✓</span><div class="toast-copy"><b>Заявку надіслано!</b><span>Дякуємо, скоро зв'яжемося з вами 💜</span></div><button type="button" aria-label="Закрити повідомлення">×</button></div>
   </body>
 </html>

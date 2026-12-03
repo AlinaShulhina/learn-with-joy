@@ -24,6 +24,26 @@ const toast = document.querySelector("#toast");
 let selectedFormat = "individual";
 let toastTimer;
 
+async function submitWeb3Forms(payload) {
+  const response = await fetch("https://api.web3forms.com/submit", {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify(payload)
+  });
+  const result = await response.json();
+  if (!response.ok || result.success !== true) {
+    throw new Error(result.message || "Не вдалося надіслати заявку.");
+  }
+}
+
+function isValidUkrainianPhone(value) {
+  return /^(?:\+380[2-9]|0[2-9])\d{8}$/.test(value.trim());
+}
+
+function isValidTelegramUsername(value) {
+  return /^@[A-Za-z][A-Za-z0-9_]{4,31}$/.test(value.trim());
+}
+
 function updateCalculator() {
   const tariff = prices[calcProgram.value][tariffSelect.value];
   const total = tariff[selectedFormat];
@@ -81,22 +101,23 @@ function syncFormFromCalculator() {
   setFormTariff(tariffSelect.value, selectedFormat);
 }
 
-function showGlobalToast(message) {
+function showGlobalToast() {
   if (!toast) return;
-  toast.querySelector("b").textContent = "Анкету надіслано!";
-  toast.querySelector("div span").textContent = `${message} 💜`;
+  toast.querySelector("b").textContent = "Анкету успішно надіслано!";
+  toast.querySelector(".toast-copy span").textContent = "Дякуємо! Ми отримали ваші дані та зв’яжемося з вами найближчим часом.";
   toast.querySelector(".toast-icon").textContent = "✓";
   toast.classList.remove("error");
-  toast.classList.add("visible");
+  toast.classList.add("success", "visible");
   window.clearTimeout(toastTimer);
-  toastTimer = window.setTimeout(() => toast.classList.remove("visible"), 6000);
+  toastTimer = window.setTimeout(() => toast.classList.remove("visible"), 10000);
 }
 
 function showGlobalErrorToast(message) {
   if (!toast) return;
   toast.querySelector("b").textContent = "Не вдалося надіслати";
-  toast.querySelector("div span").textContent = message;
+  toast.querySelector(".toast-copy span").textContent = message;
   toast.querySelector(".toast-icon").textContent = "!";
+  toast.classList.remove("success");
   toast.classList.add("visible", "error");
   window.clearTimeout(toastTimer);
   toastTimer = window.setTimeout(() => {
@@ -122,7 +143,7 @@ registrationForm.elements.program.addEventListener("change", () => {
   setFormTariff(formTariffKey(registrationForm.elements.tariff.value), selectedFormat);
 });
 
-const gradeSelect = registrationForm.elements.age;
+const gradeSelect = registrationForm.elements.child_age;
 const nmtSuggestion = document.querySelector("#nmt-suggestion");
 gradeSelect.addEventListener("change", () => {
   const grade = gradeSelect.value;
@@ -153,7 +174,7 @@ if (calcProgram) calcProgram.addEventListener("change", () => {
 document.querySelector("#choose-tariff").addEventListener("click", () => {
   syncFormFromCalculator();
   document.querySelector("#register").scrollIntoView({ behavior: "smooth" });
-  registrationForm.elements.name.focus({ preventScroll: true });
+  registrationForm.elements.parent_name.focus({ preventScroll: true });
 });
 
 document.querySelectorAll("[data-format-link]").forEach((link) => {
@@ -177,20 +198,21 @@ document.querySelectorAll(".answer-options button").forEach((button) => {
   });
 });
 
-function showToast(message) {
-  toast.querySelector("b").textContent = "Заявку надіслано!";
-  toast.querySelector("div span").textContent = `${message} 💜`;
+function showToast() {
+  toast.querySelector("b").textContent = "Заявку успішно надіслано!";
+  toast.querySelector(".toast-copy span").textContent = "Дякуємо! Ми отримали ваші дані та зв’яжемося з вами найближчим часом.";
   toast.querySelector(".toast-icon").textContent = "✓";
   toast.classList.remove("error");
-  toast.classList.add("visible");
+  toast.classList.add("success", "visible");
   window.clearTimeout(toastTimer);
-  toastTimer = window.setTimeout(() => toast.classList.remove("visible"), 6000);
+  toastTimer = window.setTimeout(() => toast.classList.remove("visible"), 10000);
 }
 
 function showErrorToast(message) {
   toast.querySelector("b").textContent = "Не вдалося надіслати";
-  toast.querySelector("div span").textContent = message;
+  toast.querySelector(".toast-copy span").textContent = message;
   toast.querySelector(".toast-icon").textContent = "!";
+  toast.classList.remove("success");
   toast.classList.add("visible", "error");
   window.clearTimeout(toastTimer);
   toastTimer = window.setTimeout(() => {
@@ -201,14 +223,14 @@ function showErrorToast(message) {
 
 toast.querySelector("button").addEventListener("click", () => toast.classList.remove("visible"));
 const validationRules = {
-  name: (value) => {
+  parent_name: (value) => {
     const trimmed = value.trim();
-    if (!trimmed) return "Введіть ім’я дитини або батьків.";
+    if (!trimmed) return "Введіть ім’я одного з батьків.";
     if (trimmed.length < 2) return "Ім’я має містити щонайменше 2 символи.";
     if (!/^[A-Za-zА-Яа-яІіЇїЄєҐґ]+(?:[ '’ʼ-][A-Za-zА-Яа-яІіЇїЄєҐґ]+)*$/u.test(trimmed)) return "Використовуйте літери, пробіл, апостроф або дефіс.";
     return "";
   },
-  age: (value) => {
+  child_age: (value) => {
     const trimmed = value.trim();
     if (!trimmed) return "Вкажіть вік або клас дитини.";
     const ageMatch = trimmed.match(/^(?:вік\s*)?(\d{1,2})(?:\s*(?:рок(?:и|ів)?|р\.))?$/iu);
@@ -224,13 +246,15 @@ const validationRules = {
     }
     return "Вкажіть вік від 5 до 18 років або клас від 1 до 11.";
   },
-  contact: (value) => {
-    const phone = value.trim();
-    if (!phone) return "Введіть український номер телефону.";
-    if (!/^(?:\+380[2-9]|0[2-9])\d{8}$/.test(phone)) return "Введіть номер у форматі 0XXXXXXXXX або +380XXXXXXXXX.";
+  parent_contact: (value) => {
+    const contact = value.trim();
+    if (!contact) return "Введіть номер телефону або нік у Telegram.";
+    if (!isValidUkrainianPhone(contact) && !isValidTelegramUsername(contact)) {
+      return "Введіть номер у форматі 0XXXXXXXXX або +380XXXXXXXXX чи нік @username.";
+    }
     return "";
   },
-  email: (value) => {
+  parent_email: (value) => {
     if (!value.trim()) return "";
     if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/i.test(value.trim())) return "Введіть коректну пошту: name@domain.com.";
     return "";
@@ -248,19 +272,23 @@ function validateField(field) {
   return !error;
 }
 
-["name", "age", "contact", "email"].forEach((name) => {
+["parent_name", "child_age", "parent_contact", "parent_email"].forEach((name) => {
   const field = registrationForm.elements[name];
   if (!field) return;
   field.addEventListener("blur", () => validateField(field));
   field.addEventListener("input", () => {
-    if (name === "contact") field.value = field.value.replace(/[^\d+]/g, "");
+    if (name === "parent_contact" && !field.value.trimStart().startsWith("@")) {
+      field.value = field.value.replace(/[^\d+]/g, "");
+    }
     if (field.classList.contains("invalid")) validateField(field);
   });
 });
 
 registrationForm.addEventListener("submit", async (event) => {
   event.preventDefault();
-  const fields = ["name", "age", "contact", "email"].map((name) => registrationForm.elements[name]).filter(Boolean);
+  const fields = ["parent_name", "child_age", "parent_contact", "parent_email"]
+    .map((name) => registrationForm.elements[name])
+    .filter(Boolean);
   const isValid = fields.map(validateField).every(Boolean);
   if (!isValid) {
     const firstInvalid = fields.find((field) => field.classList.contains("invalid"));
@@ -279,28 +307,21 @@ registrationForm.addEventListener("submit", async (event) => {
   const programKey = formData.get("program").startsWith("Підготовка") ? "nmt" : "school";
   const amount = prices[programKey][tariffKey][chosenFormat];
   const payload = {
-    access_key: "df1ef077-ebb7-43f5-827e-8529c919beca",
+    access_key: formData.get("access_key"),
     subject: "Нова заявка — Learn with Joy",
     from_name: "Learn with Joy",
-    "Ім’я": formData.get("name"),
-    "Вік / Клас": formData.get("age"),
-    "Телефон": formData.get("contact"),
-    "Email": formData.get("email") || "Не вказано",
+    "Ім’я батьків": formData.get("parent_name"),
+    "Клас дитини": formData.get("child_age"),
+    "Телефон або Telegram": formData.get("parent_contact"),
+    "Email": formData.get("parent_email") || "Не вказано",
     "Предмет": formData.get("subject"),
     "Формат занять": formData.get("format"),
-    "Клас": formData.get("age"),
     "Програма навчання": formData.get("program"),
     "Тариф": formData.get("tariff"),
     "Сума в грн": String(amount)
   };
   try {
-    const response = await fetch("https://api.web3forms.com/submit", {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify(payload)
-    });
-    const result = await response.json();
-    if (!response.ok || result.success !== true) throw new Error(result.message || "Не вдалося надіслати заявку.");
+    await submitWeb3Forms(payload);
     registrationForm.reset();
     fields.forEach((field) => {
       field.classList.remove("invalid");
@@ -308,7 +329,7 @@ registrationForm.addEventListener("submit", async (event) => {
       const errorElement = document.querySelector(`#${field.name}-error`);
       if (errorElement) errorElement.textContent = "";
     });
-    showToast("Дякуємо! Ми скоро зв’яжемося з вами");
+    showToast();
   } catch (error) {
     showErrorToast(error.message || "Перевірте з’єднання та спробуйте ще раз.");
   } finally {
@@ -331,14 +352,14 @@ if (teacherForm) {
     teacher_phone: (value) => {
       const phone = value.trim();
       if (!phone) return "Введіть український номер телефону.";
-      if (/^(?:\+380[2-9]|0[2-9])\d{8}$/.test(phone)) return "";
+      if (isValidUkrainianPhone(phone)) return "";
       return "Введіть номер у форматі 0XXXXXXXXX або +380XXXXXXXXX.";
     },
     teacher_contact: (value) => {
       const contact = value.trim();
       if (!contact) return "Вкажіть Email або нік у Telegram.";
       const emailValid = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/i.test(contact);
-      const telegramValid = /^@[A-Za-z][A-Za-z0-9_]{4,31}$/.test(contact);
+      const telegramValid = isValidTelegramUsername(contact);
       return emailValid || telegramValid ? "" : "Введіть коректний Email або нік Telegram, наприклад @username.";
     },
     experience: (value) => {
@@ -391,7 +412,7 @@ if (teacherForm) {
     submitButton.textContent = "Надсилаємо анкету…";
     const formData = new FormData(teacherForm);
     const payload = {
-      access_key: "df1ef077-ebb7-43f5-827e-8529c919beca",
+      access_key: formData.get("access_key"),
       subject: "Нова анкета викладача — Learn with Joy",
       from_name: "Learn with Joy",
       "Ім’я та прізвище": formData.get("teacher_name"),
@@ -402,13 +423,7 @@ if (teacherForm) {
       "Досвід та інформація про себе": formData.get("experience")
     };
     try {
-      const response = await fetch("https://api.web3forms.com/submit", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(payload)
-      });
-      const result = await response.json();
-      if (!response.ok || result.success !== true) throw new Error(result.message || "Не вдалося надіслати анкету.");
+      await submitWeb3Forms(payload);
       teacherForm.reset();
       fields.forEach((field) => {
         field.classList.remove("invalid");
@@ -416,7 +431,7 @@ if (teacherForm) {
         const errorElement = document.querySelector(`#${field.name}-error`);
         if (errorElement) errorElement.textContent = "";
       });
-      showGlobalToast("Дякуємо! Ми скоро зв’яжемося з вами");
+      showGlobalToast();
     } catch (error) {
       showGlobalErrorToast(error.message || "Перевірте з’єднання та спробуйте ще раз.");
     } finally {
